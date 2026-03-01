@@ -1,0 +1,17 @@
+version: '3.9'
+
+services:
+  agi-chatbot:
+    build: .
+    ports:
+      - "${PORT:-8000}:8000"
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - CLAUDE_MODEL=${CLAUDE_MODEL:-claude-sonnet-4-5}
+      - AGI_DATA_DIR=/app/data
+      - AGI_CHUNKS_DIR=${AGI_CHUNKS_DIR:-}
+    volumes:
+      # 외부 청크 데이터를 마운트하려면 아래 주석 해제 후 경로 설정
+      # - /path/to/agi-the-a-data:/data/chunks
+      - ./data:/app/data:ro
+    restart: unless-stopped

@@ -1,0 +1,22 @@
+# 환경 변수
+.env
+*.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# 청크 데이터 (대용량, 별도 관리)
+data/*/chunks/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
